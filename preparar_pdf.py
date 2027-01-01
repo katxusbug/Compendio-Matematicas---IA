@@ -92,14 +92,8 @@ def main() -> int:
         "--output",
         str(output),
     ]
-    run_checked(command, "Generando PDF", cwd=source.parent)
-
-    print("\nConversión terminada.")
-    print(f"Markdown original:  {source}")
-    print(f"Markdown preparado: {prepared}")
-    print(f"PDF:                {output}")
+    tex = output.with_suffix(".tex")
     if args.keep_tex:
-        tex = output.with_suffix(".tex")
         tex_command = [
             pandoc, str(prepared),
             "--from=markdown+tex_math_single_backslash+tex_math_dollars+header_attributes",
@@ -111,6 +105,13 @@ def main() -> int:
         ]
         run_checked(tex_command, "Guardando LaTeX intermedio", cwd=source.parent)
         print(f"LaTeX intermedio:   {tex}")
+
+    run_checked(command, "Generando PDF", cwd=source.parent)
+
+    print("\nConversión terminada.")
+    print(f"Markdown original:  {source}")
+    print(f"Markdown preparado: {prepared}")
+    print(f"PDF:                {output}")
     print("\nEl Markdown original no se ha modificado.")
     return 0
 
