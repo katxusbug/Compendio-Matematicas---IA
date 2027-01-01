@@ -1,0 +1,19 @@
+Necesitaras la herramienta pandoc para convertirlo a pdf. El archivo es demasiado grande como para ser abierto por google docs, git hub o cualquier otro metodo online freemium. 
+En mi ordenador no puedo abrirlo a no ser que cierre todo.
+
+He de avisar que pese a mis esfuerzos, quizas me haya salido mal la edicion o que falten formulas.
+Lo he editado como he podido.
+
+IMPORTANTE:
+
+Esto no es ningun gran proyecto ni nada perfecto ni mucho menos, esta hecho con IA y puede fallar en muchos aspectos.
+La intencion era llegar a profundizar en todo cuanto pudiera para evitar que terceras personas se pasaran, como yo, años buscando algo asi.
+Los libros de texto nunca me han supuesto una ventaja, son lentos, caros, y tardan meses en llegar.
+
+Con el tiempo he descubierto a muchisima gente y muchos casos de personas que sienten curiosidad por las matematicas.
+Existen muchos videos de "niveles de las matematicas": esto es una expansion de esa idea (llevada al extremo).
+
+Espero que sirva de inspiracion para futuras mentes curiosas y pueda alimentar el talento de alguien que no se puede permitir una educacion de calidad.
+
+PS: Dada la extension y que el equipo de OpenAI probablemente bloquee la posibilidad de volver a este proyecto, no he podido añadir demostraciones.
+    Sois libres de añadirlas si quereis. El repo es publico.
