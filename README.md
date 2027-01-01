@@ -1,4 +1,4 @@
-Necesitaras la herramienta pandoc para convertirlo a pdf. 
+Necesitaras la herramienta pandoc para convertirlo a .docx o .pdf. 
 Usando el archivo preparar_pandoc.py podras preparar el .md para su formato con LaTeX.
 El archivo es demasiado grande como para ser abierto por google docs, git hub o cualquier otro metodo online freemium. 
 En mi ordenador no puedo abrirlo a no ser que cierre todo.
