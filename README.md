@@ -1,3 +1,5 @@
+[Linux Mint]
+
 Necesitaras la herramienta pandoc para convertirlo a .docx o .pdf. 
 Usando el archivo preparar_pandoc.py podras preparar el .md para su formato con LaTeX.
 El archivo es demasiado grande como para ser abierto por google docs, git hub o cualquier otro metodo online freemium. 
@@ -15,6 +17,26 @@ $ pandoc todas_las_matematicas_pandoc.md \
   -t docx \
   --standalone \
   -o todas_las_matematicas.docx
+
+PARA CONVERTIRLO A PDF - >
+
+1. Requisitos
+Necesitas tener instalados:
+- Python 3.
+- Pandoc.
+- XeLaTeX (incluido en distribuciones como TeX Live o MiKTeX).
+
+-> Comprueba su disponibilidad desde bash:
+
+$ pandoc --version
+
+$ xelatex --version
+
+$ python --version
+
+-> Ejecutar en bash:
+
+$ python preparar_pdf.py todas_las_matematicas.md
 
 
 IMPORTANTE:
