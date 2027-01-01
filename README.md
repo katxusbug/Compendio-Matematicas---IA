@@ -1,5 +1,7 @@
 [Linux Mint]
 
+Espero de todo corazon que aquellos que busquen un lugar donde consultar algo sobre matematicas, sean estudiantes, investigadores, amateurs, niños curiosos encuentren en este humilde repositorio, el documento que andan buscando: UN COMPENDIO COMPLETO DE TODAS LAS MATEMATICAS. EN PDF, LATEX Y MARKDOWN.
+
 Necesitaras la herramienta pandoc para convertirlo a .docx o .pdf. 
 Usando el archivo preparar_pandoc.py podras preparar el .md para su formato con LaTeX.
 El archivo es demasiado grande como para ser abierto por google docs, git hub o cualquier otro metodo online freemium. 
