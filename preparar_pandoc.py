@@ -122,6 +122,48 @@ def replace_math_images(text: str) -> tuple[str, set[str], Counter]:
 
     return IMAGE_RE.sub(replace, text), converted_refs, stats
 
+
+# Los enlaces exportados pueden contener comandos LaTeX sin delimitadores en
+# el texto alternativo. Pandoc los pasa a LaTeX como texto y XeLaTeX falla
+# con "Missing $ inserted". Extraemos la fórmula y conservamos la imagen.
+MATH_LINK_RE = re.compile(
+    r"(?m)^\[(?P<alt>[^\]\n]*\\(?:frac|dfrac|tfrac|sqrt|sum|int|prod|lim|mathbb|mathrm|mathbf|alpha|beta|gamma|theta|pi|left|right)[^\]\n]*)\]"
+    r"\((?P<url>https?://[^)\s]+)\)[ \t]*$"
+)
+
+def repair_math_links(text: str, stats: Counter) -> str:
+    """Convierte enlaces de imagen con LaTeX crudo en fórmula + imagen."""
+    def replace(match: re.Match[str]) -> str:
+        alt = match.group("alt").strip()
+        url = match.group("url")
+        pieces = alt.split("|", 1)
+        main_label = pieces[0].strip()
+        attribution = pieces[1].strip() if len(pieces) == 2 else ""
+
+        formula_match = re.search(
+            r"\\(?:frac|dfrac|tfrac|sqrt|sum|int|prod|lim|mathbb|mathrm|mathbf|alpha|beta|gamma|theta|pi|left|right)\b.*",
+            main_label,
+        )
+        if not formula_match:
+            safe_label = re.sub(r"\\([A-Za-z]+)", r"\\textbackslash{}\1", main_label)
+            stats["math_link_labels_sanitized"] += 1
+            suffix = f" (Fuente: {attribution})" if attribution else ""
+            return f"[{safe_label}{suffix}]({url})"
+
+        formula = normalize_latex(formula_match.group(0).strip())
+        description = main_label[:formula_match.start()].strip().rstrip(".:")
+        if not description:
+            description = "Gráfico de la ecuación"
+        source_note = f" (Fuente: {attribution})" if attribution else ""
+        stats["math_links_repaired"] += 1
+        return (
+            f"{description}{source_note}\n\n"
+            f"\\[{formula}\\]\n\n"
+            f"[Ver gráfico: {description}]({url})"
+        )
+
+    return MATH_LINK_RE.sub(replace, text)
+
 def normalize_direct_math(text: str, stats: Counter) -> str:
     display_re = re.compile(r"(?<!\\)\\{2,3}\[(.*?)(?<!\\)\\{2,3}\]", re.S)
 
@@ -178,6 +220,7 @@ def main() -> int:
 
     prepared, converted_refs, image_stats = replace_math_images(original)
     stats.update(image_stats)
+    prepared = repair_math_links(prepared, stats)
     prepared = normalize_direct_math(prepared, stats)
     prepared = repair_markdown_lists(prepared, stats)
     prepared = repair_header_attributes(prepared, stats)
