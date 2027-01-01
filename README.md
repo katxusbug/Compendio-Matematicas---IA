@@ -4,7 +4,7 @@ Espero de todo corazon que aquellos que busquen un lugar donde consultar algo so
 
 Necesitaras la herramienta pandoc para convertirlo a .docx o .pdf. 
 Usando el archivo preparar_pandoc.py podras preparar el .md para su formato con LaTeX.
-El archivo es demasiado grande como para ser abierto por google docs, git hub o cualquier otro metodo online freemium. 
+El archivo es demasiado grande (2841 paginas) como para ser abierto por google docs, git hub o cualquier otro metodo online freemium. 
 En mi ordenador no puedo abrirlo a no ser que cierre todo.
 
 He de avisar que pese a mis esfuerzos, quizas me haya salido mal la edicion o que falten formulas.
