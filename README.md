@@ -6,6 +6,16 @@ En mi ordenador no puedo abrirlo a no ser que cierre todo.
 He de avisar que pese a mis esfuerzos, quizas me haya salido mal la edicion o que falten formulas.
 Lo he editado como he podido.
 
+PARA CONVERTIRLO A DOCX -> EJECUTAR EN BASH:
+
+$ python preparar_pandoc.py todas_las_matematicas.md
+$ pandoc todas_las_matematicas_pandoc.md \
+  -f markdown+tex_math_single_backslash+tex_math_dollars \
+  -t docx \
+  --standalone \
+  -o todas_las_matematicas.docx
+
+
 IMPORTANTE:
 
 Esto no es ningun gran proyecto ni nada perfecto ni mucho menos, esta hecho con IA y puede fallar en muchos aspectos.
