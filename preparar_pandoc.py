@@ -51,12 +51,24 @@ def repair_header_attributes(text: str, stats: Counter) -> str:
     return HEADER_ID_RE.sub(fix, text)
 
 def collapse_latex_backslashes(text: str) -> str:
-    """Reduce barras duplicadas; conserva los saltos de fila \\ de matrices."""
+    """Reduce barras duplicadas sin destruir separadores de filas en substack."""
+
+    # Protege los separadores \\ dentro de substack.
+    placeholder = "LATEX_SUBSTACK_ROW_SEPARATOR"
+    text = re.sub(
+        r"(\\substack\{[^{}\n]*?)\\\\(?=[^{}\n]*\})",
+        lambda m: m.group(1) + placeholder,
+        text,
+    )
+
     def fix(match: re.Match[str]) -> str:
         count = len(match.group(0))
         return "\\" * ((count + 1) // 2)
-    return re.sub(r"\\{2,}", fix, text)
 
+    text = re.sub(r"\\{2,}", fix, text)
+
+    # Restaura los separadores originales.
+    return text.replace(placeholder, r"\\")
 def normalize_latex(text: str) -> str:
     text = re.sub(
         r"\\{2,3}\[(\d+(?:\.\d+)?(?:pt|em|ex))\]",
