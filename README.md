@@ -35,7 +35,9 @@ $ xelatex --version
 $ python --version
 
 -> Ejecutar en bash:
-
+ 
+ --- preparar_pandoc.py y preparar_pdf.py han de estar localizados en la misma carpeta donde se ejecuta todo ---
+ 
 $ python preparar_pdf.py todas_las_matematicas.md
 
 
