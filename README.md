@@ -9,6 +9,7 @@ Lo he editado como he podido.
 PARA CONVERTIRLO A DOCX -> EJECUTAR EN BASH:
 
 $ python preparar_pandoc.py todas_las_matematicas.md
+
 $ pandoc todas_las_matematicas_pandoc.md \
   -f markdown+tex_math_single_backslash+tex_math_dollars \
   -t docx \
