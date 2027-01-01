@@ -38,7 +38,7 @@ $ python --version
  
  --- preparar_pandoc.py y preparar_pdf.py han de estar localizados en la misma carpeta donde se ejecuta todo ---
  
-$ python preparar_pdf.py todas_las_matematicas.md
+$ python3 preparar_pdf.py todas_las_matematicas.md --keep-tex
 
 
 IMPORTANTE:
